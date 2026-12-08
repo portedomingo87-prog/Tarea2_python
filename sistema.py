@@ -54,7 +54,7 @@ libros = [libro1, libro2, libro3, libro4, libro5]
 #     print("------------------------------")
 
 #Datos del usuario
-nombre = input("Deme su nombre: ")
+nombre = input("Deme su nombre: ").capitalize()
 edad = int(input("Deme su edad: "))
 print("Bienvenido a la biblioteca,", nombre)
 
@@ -71,14 +71,14 @@ MULTA_POR_DIA = 30
 DIAS_PERMITIDOS = 7
 
 while True:
-    print("--- MENÚ DE LA BIBLIOTECA ---")
+    print("---- MENÚ DE LA BIBLIOTECA ----")
     print("1. Ver libros disponibles")
     print("2. Buscar un libro")
     print("3. Pedir prestado un libro")
     print("4. Devolver un libro")
     print("5. Salir")
 
-    opcion = input("seleccione una opcion: ")
+    opcion = input("Seleccione una opcion: ")
 
     if opcion == "1":
         for libro in libros:
@@ -88,6 +88,7 @@ while True:
                 if 12 <= edad < 18 and libro["categoria"] == "adultos":
                     continue
 
+                print("-------------------------------")
                 print("Título:", libro["titulo"])
                 print("Autor:", libro["autor"])
                 print("Publicación:", libro["publicacion"])
@@ -111,6 +112,7 @@ while True:
                 elif 12 <= edad < 18 and libro["categoria"] == "adultos":
                     print("No tienes permiso para ver este libro.")
                 else:
+                    print("-------------------------------")
                     print("Título:", libro["titulo"])
                     print("Autor:", libro["autor"])
                     print("Publicación:", libro["publicacion"])
@@ -183,15 +185,15 @@ while True:
                 prestados.remove(libro)
 
                 print("Libro devuelto correctamente.")
-                print("Multa de esta devolución: RD$", monto_multa)
-                print("Multa acumulada: RD$", multa_total)
+                print(f"Multa de esta devolución: RD${monto_multa}")
+                print(f"Multa total: RD${multa_total}")
                 break
 
         if not encontrado:
             print("No tienes ese libro prestado.")
 
     elif opcion == "5":
-        print("--- RESUMEN FINAL ---")
+        print("---- RESUMEN FINAL ----")
         print("Usuario:", nombre)
 
         if prestados:
@@ -201,7 +203,7 @@ while True:
         else:
             print("No tienes libros pendientes")
 
-        print("Multa total: RD$", multa_total)
+        print(f"Multa total: RD${multa_total}")
         print("Gracias por utilizar la biblioteca.")
         break
 
